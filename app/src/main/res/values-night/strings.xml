@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="addTitle">+</string>
-    <string name="title">タイトル</string>
-    <string name="detail">詳細</string>
+    <string name="md_title">タイトル</string>
+    <string name="md_singer">詳細</string>
     <string name="yes">yes</string>
     <string name="no">no</string>
     <string name="removeTitle">removeTitle</string>

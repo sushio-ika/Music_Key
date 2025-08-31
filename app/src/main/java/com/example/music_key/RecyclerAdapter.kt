@@ -7,13 +7,13 @@ import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 import java.util.*
 
-class RecyclerAdapter(private val todoList: ArrayList<Todo>) :
+class RecyclerAdapter(private val todoList: ArrayList<music_data>) :
     RecyclerView.Adapter<RecyclerAdapter.ViewHolderItem>() {
 
     // リストに表示するアイテムの表示内容
     inner class ViewHolderItem(v: View) : RecyclerView.ViewHolder(v) {
-        val titleHolder : TextView = v.findViewById(R.id.title)
-        val detailHolder : TextView = v.findViewById(R.id.detail)
+        val titleHolder : TextView = v.findViewById(R.id.md_title)
+        val detailHolder : TextView = v.findViewById(R.id.md_singer)
     }
 
     // リストに表示するアイテムを生成
@@ -27,8 +27,8 @@ class RecyclerAdapter(private val todoList: ArrayList<Todo>) :
     // position番目のデータを表示
     override fun onBindViewHolder(holder: ViewHolderItem, position: Int) {
         val currentItem = todoList[position]
-        holder.titleHolder.text = currentItem.title
-        holder.detailHolder.text = currentItem.detail
+        holder.titleHolder.text = currentItem.md_title
+        holder.detailHolder.text = currentItem.md_singer
     }
 
     // リストサイズを取得する用のメソッド

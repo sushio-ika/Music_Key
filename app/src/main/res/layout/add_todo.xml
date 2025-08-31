@@ -3,36 +3,83 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
-    android:layout_height="wrap_content">
+    android:layout_height="wrap_content"
+    android:padding="16dp">
+
 
     <EditText
-        android:id="@+id/title"
+        android:id="@+id/md_title"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginStart="20dp"
         android:layout_marginTop="10dp"
         android:layout_marginEnd="20dp"
         android:autofillHints="auto"
-        android:hint="@string/title"
+        android:hint="@string/md_title"
         android:inputType="text"
         android:textSize="20sp"
-        app:layout_constraintBottom_toTopOf="@id/detail"
+        app:layout_constraintBottom_toTopOf="@id/md_singer"
         app:layout_constraintTop_toBottomOf="parent"
         tools:ignore="VisualLintTextFieldSize" />
 
     <EditText
-        android:id="@+id/detail"
+        android:id="@+id/md_singer"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginStart="20dp"
         android:layout_marginTop="10dp"
         android:layout_marginEnd="20dp"
         android:autofillHints="auto"
-        android:hint="@string/detail"
+        android:hint="@string/md_singer"
         android:inputType="text"
         android:textSize="20sp"
         app:layout_constraintBottom_toTopOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/title"
+        app:layout_constraintTop_toBottomOf="@id/md_title"
+        tools:ignore="VisualLintTextFieldSize" />
+
+    <EditText
+        android:id="@+id/md_maxkey"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="20dp"
+        android:layout_marginTop="10dp"
+        android:layout_marginEnd="20dp"
+        android:autofillHints="auto"
+        android:hint="@string/md_maxkey"
+        android:inputType="text"
+        android:textSize="20sp"
+        app:layout_constraintBottom_toTopOf="@id/md_singer"
+        app:layout_constraintTop_toBottomOf="@id/md_singer"
+        tools:ignore="VisualLintTextFieldSize" />
+
+    <EditText
+        android:id="@+id/md_minkey"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="20dp"
+        android:layout_marginTop="10dp"
+        android:layout_marginEnd="20dp"
+        android:autofillHints="auto"
+        android:hint="@string/md_minkey"
+        android:inputType="text"
+        android:textSize="20sp"
+        app:layout_constraintBottom_toTopOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/md_maxkey"
+        tools:ignore="VisualLintTextFieldSize" />
+
+    <EditText
+        android:id="@+id/md_modekey"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="20dp"
+        android:layout_marginTop="10dp"
+        android:layout_marginEnd="20dp"
+        android:autofillHints="auto"
+        android:hint="@string/md_modekey"
+        android:inputType="text"
+        android:textSize="20sp"
+        app:layout_constraintBottom_toTopOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/md_minkey"
         tools:ignore="VisualLintTextFieldSize" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>
