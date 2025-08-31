@@ -1,4 +1,4 @@
-package com.example.music_key
+package com.example.recipe_appli
 
 import android.content.DialogInterface
 import android.os.Bundle
@@ -51,7 +51,7 @@ class MainActivity : AppCompatActivity() {
         recyclerView.adapter = recyclerAdapter
 
 
-        // 追加ボタン押下時にAlertDialogを表示する
+        // 追加ボタンを押したとき
         addButton.setOnClickListener {
 
             // AlertDialog内の表示項目を取得
@@ -62,11 +62,11 @@ class MainActivity : AppCompatActivity() {
             // AlertDialogを生成
             android.app.AlertDialog.Builder(this)
                 // AlertDialogのタイトルを設定
-                .setTitle(R.string.addTitle)
+                .setTitle("曲の追加")
                 // AlertDialogの表示項目を設定
                 .setView(view)
                 // AlertDialogのyesボタンを設定し、押下時の挙動を記述
-                .setPositiveButton(R.string.yes) { _: DialogInterface?, _: Int ->
+                .setPositiveButton(R.string.save) { _: DialogInterface?, _: Int ->
                     // ToDoを生成
                     val data = Todo(txtTitle.text.toString(), txtDetail.text.toString())
                     // 表示するリストの最後尾に追加
@@ -75,7 +75,7 @@ class MainActivity : AppCompatActivity() {
                     recyclerAdapter.notifyItemInserted(addList.size - 1)
                 }
                 // AlertDialogのnoボタンを設定
-                .setNegativeButton(R.string.no, null)
+                .setNegativeButton(R.string.back, null)
                 // AlertDialogを表示
                 .show()
         }
@@ -102,14 +102,14 @@ class MainActivity : AppCompatActivity() {
                     return true
                 }
 
-                // アイテムスワイプ時の挙動を設定
+                // アイテムスワイプして削除するとき
                 override fun onSwiped(viewHolder: RecyclerView.ViewHolder, direction: Int) {
                     // アイテムスワイプ時にAlertDialogを表示
                     android.app.AlertDialog.Builder(this@MainActivity)
                         // AlertDialogのタイトルを設定
                         .setTitle(R.string.removeTitle)
                         // AlertDialogのyesボタンを設定
-                        .setPositiveButton(R.string.yes) { arg0: DialogInterface, _: Int ->
+                        .setPositiveButton(R.string.remove) { arg0: DialogInterface, _: Int ->
                             try {
                                 // AlertDialogを非表示
                                 arg0.dismiss()
@@ -123,7 +123,7 @@ class MainActivity : AppCompatActivity() {
                             } catch (ignored: Exception) {
                             }
                         }
-                        .setNegativeButton(R.string.no) { _: DialogInterface, _: Int ->
+                        .setNegativeButton(R.string.back) { _: DialogInterface, _: Int ->
                             // 表示するリストを更新(アイテムが変更されたことを通知)
                             recyclerAdapter.notifyDataSetChanged()
                         }

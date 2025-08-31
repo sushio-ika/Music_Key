@@ -4,11 +4,11 @@ plugins {
 }
 
 android {
-    namespace = "com.example.music_key"
+    namespace = "com.example.recipe_appli"
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "com.example.music_key"
+        applicationId = "com.example.recipe_appli"
         minSdk = 31
         targetSdk = 36
         versionCode = 1

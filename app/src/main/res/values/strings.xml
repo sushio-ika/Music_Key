@@ -1,9 +1,10 @@
 <resources>
-    <string name="app_name">Music_Key</string>
+    <string name="app_name">RecipeAppli</string>
     <string name="addTitle">+</string>
     <string name="title">タイトル</string>
     <string name="detail">詳細</string>
-    <string name="yes">yes</string>
-    <string name="no">no</string>
-    <string name="removeTitle">removeTitle</string>
+    <string name="save">保存する</string>
+    <string name="remove">削除する</string>
+    <string name="back">戻る</string>
+    <string name="removeTitle">このデータを削除しますか？</string>
 </resources>

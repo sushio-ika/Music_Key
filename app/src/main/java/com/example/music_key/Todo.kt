@@ -1,4 +1,4 @@
-package com.example.music_key
+package com.example.recipe_appli
 
 data class Todo (
     val title: String,
