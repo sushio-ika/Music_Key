@@ -50,6 +50,8 @@ dependencies {
     val lifecycle_version = "2.7.0" // 最新バージョンを確認してください
     implementation("androidx.lifecycle:lifecycle-viewmodel-ktx:$lifecycle_version") // viewModelScope のため
     implementation("androidx.lifecycle:lifecycle-livedata-ktx:$lifecycle_version") // asLiveData のため
+    implementation("androidx.lifecycle:lifecycle-runtime-ktx:$lifecycle_version") // LifecycleOwner のため
+    implementation("androidx.lifecycle:lifecycle-common-java8:$lifecycle_version") // Lifecycle のため
 
     val room_version = "2.6.1"
     implementation("androidx.room:room-runtime:$room_version")

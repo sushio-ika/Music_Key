@@ -1,5 +1,6 @@
 package com.example.music_key
 
+import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -15,6 +16,7 @@ class MusicKeyListAdapter(
 ) : ListAdapter<MusicItem, MusicKeyListAdapter.MusicItemViewHolder>(MusicItemDiffCallback()) {
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): MusicItemViewHolder {
+        Log.d("Adapter", "onCreateViewHolder called")
         val view = LayoutInflater.from(parent.context)
             .inflate(R.layout.list_item_music_key, parent, false)
         return MusicItemViewHolder(view)
@@ -22,6 +24,7 @@ class MusicKeyListAdapter(
 
     override fun onBindViewHolder(holder: MusicItemViewHolder, position: Int) {
         val currentItem = getItem(position)
+        Log.d("Adapter", "onBindViewHolder called for position: $position, item: ${currentItem.title}")
         holder.bind(currentItem)
         holder.itemView.setOnClickListener { // ViewHolderのitemViewにクリックリスナーを設定
             onItemClicked(currentItem)
@@ -29,15 +32,20 @@ class MusicKeyListAdapter(
     }
 
     class MusicItemViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
-        // アイテムレイアウト内のビューへの参照 (例)
-        private val titleTextView: TextView = itemView.findViewById(R.id.md_title) // レイアウト内のIDに合わせる
-        private val singerTextView: TextView = itemView.findViewById(R.id.md_singer) // レイアウト内のIDに合わせる
-        // 他にも表示したいビューがあればここに追加
+        // list_item_music_key.xmlを参照
+        private val titleTextView: TextView = itemView.findViewById(R.id.item_title)
+        private val singerTextView: TextView = itemView.findViewById(R.id.item_singer)
+        private val maxKeyTextView: TextView = itemView.findViewById(R.id.item_max_key)
+        private val minKeyTextView: TextView = itemView.findViewById(R.id.item_min_key)
+        private val modeKeyTextView: TextView = itemView.findViewById(R.id.item_mode_key)
 
         fun bind(musicItem: MusicItem) {
+            Log.d("ViewHolder", "Binding item: ${musicItem.title}")
             titleTextView.text = musicItem.title
             singerTextView.text = musicItem.singer
-            // 他のデータをビューにセット
+            maxKeyTextView.text = musicItem.maxKey
+            minKeyTextView.text = musicItem.minKey
+            modeKeyTextView.text = musicItem.modeKey
         }
     }
 
@@ -49,6 +57,16 @@ class MusicKeyListAdapter(
 
         override fun areContentsTheSame(oldItem: MusicItem, newItem: MusicItem): Boolean {
             return oldItem == newItem // データクラスなので内容が同じか比較
+        }
+    }
+
+    class DiffCallback : DiffUtil.ItemCallback<MusicItem>() {
+        override fun areItemsTheSame(oldItem: MusicItem, newItem: MusicItem): Boolean {
+            return oldItem.id == newItem.id
+        }
+
+        override fun areContentsTheSame(oldItem: MusicItem, newItem: MusicItem): Boolean {
+            return oldItem == newItem
         }
     }
 }

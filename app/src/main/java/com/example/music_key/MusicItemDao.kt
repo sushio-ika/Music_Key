@@ -11,33 +11,50 @@ import kotlinx.coroutines.flow.Flow
 @Dao
 interface MusicItemDao {
 
-    @Query("SELECT * FROM music_items_table ORDER BY title ASC")
-    fun getAllItemsSortedByTitle(): Flow<List<MusicItem>>
-
-    @Query("SELECT * FROM music_items_table ORDER BY CAST(max_key AS INTEGER) DESC")
-    fun getAllItemsSortedByMaxKey(): Flow<List<MusicItem>>
-
-    @Query("SELECT * FROM music_items_table ORDER BY created_at DESC")
-    fun getAllItemsSortedByDate(): Flow<List<MusicItem>>
-
-    @Query("SELECT * FROM music_items_table WHERE id = :itemId")
-    fun getItemById(itemId: Int): Flow<MusicItem?>
-
-    @Insert(onConflict = OnConflictStrategy.REPLACE)
-    suspend fun insertItem(item: MusicItem)
-
-    @Insert(onConflict = OnConflictStrategy.REPLACE)
-    suspend fun insertAllItems(items: List<MusicItem>)
+    @Insert(onConflict = OnConflictStrategy.IGNORE)
+    suspend fun insertItem(musicItem: MusicItem)
 
     @Update
-    suspend fun updateItem(item: MusicItem)
+    suspend fun updateItem(musicItem: MusicItem)
 
     @Delete
-    suspend fun deleteItem(item: MusicItem)
+    suspend fun deleteItem(musicItem: MusicItem)
 
-    @Query("DELETE FROM music_items_table WHERE id = :itemId")
-    suspend fun deleteItemById(itemId: Int)
+    @Query("SELECT * FROM music_items_table ORDER BY title ASC")
+    fun getAllItemsSortedByTitleAsc(): Flow<List<MusicItem>>
 
-    @Query("DELETE FROM music_items_table")
-    suspend fun deleteAllItems()
+    @Query("SELECT * FROM music_items_table ORDER BY title DESC")
+    fun getAllItemsSortedByTitleDesc(): Flow<List<MusicItem>>
+
+    @Query("SELECT * FROM music_items_table ORDER BY singer ASC")
+    fun getAllItemsSortedBySingerAsc(): Flow<List<MusicItem>>
+
+    @Query("SELECT * FROM music_items_table ORDER BY singer DESC")
+    fun getAllItemsSortedBySingerDesc(): Flow<List<MusicItem>>
+
+    @Query("SELECT * FROM music_items_table ORDER BY created_at DESC")
+    fun getAllItemsSortedByCreatedAtDesc(): Flow<List<MusicItem>>
+
+    @Query("SELECT * FROM music_items_table ORDER BY created_at ASC")
+    fun getAllItemsSortedByCreatedAtAsc(): Flow<List<MusicItem>>
+
+
+    @Query("SELECT * FROM music_items_table ORDER BY max_key ASC") // 文字列ソートになる
+    fun getAllItemsSortedByMaxKeyAsc(): Flow<List<MusicItem>>
+
+    @Query("SELECT * FROM music_items_table ORDER BY max_key DESC") // 文字列ソートになる
+    fun getAllItemsSortedByMaxKeyDesc(): Flow<List<MusicItem>>
+
+    @Query("SELECT * FROM music_items_table ORDER BY min_key ASC") // 文字列ソートになる
+    fun getAllItemsSortedByMinKeyAsc(): Flow<List<MusicItem>>
+
+    @Query("SELECT * FROM music_items_table ORDER BY min_key DESC") // 文字列ソートになる
+    fun getAllItemsSortedByMinKeyDesc(): Flow<List<MusicItem>>
+
+    @Query("SELECT * FROM music_items_table ORDER BY mode_key ASC") // 文字列ソートになる
+    fun getAllItemsSortedByModeKeyAsc(): Flow<List<MusicItem>>
+
+    @Query("SELECT * FROM music_items_table ORDER BY mode_key DESC") // 文字列ソートになる
+    fun getAllItemsSortedByModeKeyDesc(): Flow<List<MusicItem>>
+
 }

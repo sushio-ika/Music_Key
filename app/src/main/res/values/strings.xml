@@ -2,11 +2,16 @@
     <string name="app_name">Music_Key</string>
     <string name="add_new_item">新規追加</string>
     <string name="addTitle">+</string>
-    <string name="md_title">タイトル</string>
+    <string name="md_title">曲名</string>
+    <string name="md_title_hint">曲名を入力</string>
     <string name="md_singer">歌手・グループ</string>
+    <string name="md_singer_hint">歌手・グループ名を入力</string>
     <string name="md_maxkey">最大キー</string>
+    <string name="md_maxkey_hint">例: hiE</string>
     <string name="md_minkey">最小キー</string>
+    <string name="md_minkey_hint">例: lowD</string>
     <string name="md_modekey">最頻出現キー</string>
+    <string name="md_modekey_hint">例: lowG</string>
     <string name="save">保存する</string>
     <string name="remove">削除する</string>
     <string name="back">戻る</string>

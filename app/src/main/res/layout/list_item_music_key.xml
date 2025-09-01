@@ -3,23 +3,63 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:orientation="vertical"
-    android:padding="16dp">
+    android:orientation="horizontal"
+    android:paddingStart="16dp"
+    android:paddingEnd="16dp"
+    android:paddingTop="8dp"
+    android:paddingBottom="8dp"
+    android:baselineAligned="false">
 
     <TextView
-        android:id="@+id/item_title_textview"
-        android:layout_width="match_parent"
+        android:id="@+id/item_title"
+        android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:textSize="18sp"
-        android:textStyle="bold"
-        tools:text="曲のタイトル" />
+        android:layout_weight="3"
+        android:textAppearance="?attr/textAppearanceListItem"
+        tools:text="@string/md_title"
+        android:maxLines="2"
+        android:ellipsize="end"/>
 
     <TextView
-        android:id="@+id/item_singer_textview"
-        android:layout_width="match_parent"
+        android:id="@+id/item_singer"
+        android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:textSize="14sp"
-        tools:text="歌手名" />
+        android:layout_weight="2"
+        android:layout_marginStart="8dp"
+        android:textAppearance="?attr/textAppearanceListItemSecondary"
+        tools:text="@string/md_singer"
+        android:maxLines="1"
+        android:ellipsize="end"/>
+
+    <TextView
+        android:id="@+id/item_max_key"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:layout_marginStart="8dp"
+        android:gravity="center"
+        android:textAppearance="?attr/textAppearanceCaption"
+        tools:text="hiC#"/>
+
+    <TextView
+        android:id="@+id/item_min_key"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:layout_marginStart="8dp"
+        android:gravity="center"
+        android:textAppearance="?attr/textAppearanceCaption"
+        tools:text="lowA"/>
+
+    <TextView
+        android:id="@+id/item_mode_key"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:layout_marginStart="8dp"
+        android:gravity="center"
+        android:textAppearance="?attr/textAppearanceCaption"
+        tools:text="midG"/>
 
 
 </LinearLayout>

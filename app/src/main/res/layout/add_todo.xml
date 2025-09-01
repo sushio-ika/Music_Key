@@ -1,85 +1,137 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
+    android:orientation="vertical"
     android:padding="16dp">
 
-
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/md_title" />
     <EditText
         android:id="@+id/md_title"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginStart="20dp"
-        android:layout_marginTop="10dp"
-        android:layout_marginEnd="20dp"
-        android:autofillHints="auto"
-        android:hint="@string/md_title"
+        android:hint="@string/md_title_hint"
         android:inputType="text"
-        android:textSize="20sp"
-        app:layout_constraintBottom_toTopOf="@id/md_singer"
-        app:layout_constraintTop_toBottomOf="parent"
-        tools:ignore="VisualLintTextFieldSize" />
+        android:layout_marginBottom="8dp"/>
 
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/md_singer" />
     <EditText
         android:id="@+id/md_singer"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginStart="20dp"
-        android:layout_marginTop="10dp"
-        android:layout_marginEnd="20dp"
-        android:autofillHints="auto"
-        android:hint="@string/md_singer"
+        android:hint="@string/md_singer_hint"
         android:inputType="text"
-        android:textSize="20sp"
-        app:layout_constraintBottom_toTopOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/md_title"
-        tools:ignore="VisualLintTextFieldSize" />
+        android:layout_marginBottom="8dp"/>
 
-    <EditText
-        android:id="@+id/md_maxkey"
+
+    <TextView
+        android:id="@+id/label_max_key"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="20dp"
+        android:text="@string/md_maxkey"
+        android:textAppearance="?attr/textAppearanceSubtitle1" />
+
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginStart="20dp"
-        android:layout_marginTop="10dp"
-        android:layout_marginEnd="20dp"
-        android:autofillHints="auto"
-        android:hint="@string/md_maxkey"
-        android:inputType="text"
-        android:textSize="20sp"
-        app:layout_constraintBottom_toTopOf="@id/md_singer"
-        app:layout_constraintTop_toBottomOf="@id/md_singer"
-        tools:ignore="VisualLintTextFieldSize" />
+        android:layout_marginTop="4dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
 
-    <EditText
-        android:id="@+id/md_minkey"
+        <SeekBar
+            android:id="@+id/seekbar_max_key"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:max="47"
+            android:progress="24" /> <!-- ★ 要確認: 初期progress値 (例: リストの中央) -->
+
+        <TextView
+            android:id="@+id/value_max_key"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="16dp"
+            android:minWidth="60dp"
+            android:gravity="center"
+            android:textAppearance="?attr/textAppearanceBody1"
+            android:text="mid1C" />
+    </LinearLayout>
+
+
+    <TextView
+    android:id="@+id/label_min_key"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:layout_marginTop="20dp"
+    android:text="@string/md_minkey"
+    android:textAppearance="?attr/textAppearanceSubtitle1" />
+
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginStart="20dp"
-        android:layout_marginTop="10dp"
-        android:layout_marginEnd="20dp"
-        android:autofillHints="auto"
-        android:hint="@string/md_minkey"
-        android:inputType="text"
-        android:textSize="20sp"
-        app:layout_constraintBottom_toTopOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/md_maxkey"
-        tools:ignore="VisualLintTextFieldSize" />
+        android:layout_marginTop="4dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
 
-    <EditText
-        android:id="@+id/md_modekey"
+        <SeekBar
+            android:id="@+id/seekbar_min_key"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:max="47"
+            android:progress="24" />
+
+        <TextView
+            android:id="@+id/value_min_key"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="16dp"
+            android:minWidth="60dp"
+            android:gravity="center"
+            android:textAppearance="?attr/textAppearanceBody1"
+            android:text="mid1C" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/label_mode_key"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="20dp"
+        android:text="@string/md_modekey"
+        android:textAppearance="?attr/textAppearanceSubtitle1" />
+
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginStart="20dp"
-        android:layout_marginTop="10dp"
-        android:layout_marginEnd="20dp"
-        android:autofillHints="auto"
-        android:hint="@string/md_modekey"
-        android:inputType="text"
-        android:textSize="20sp"
-        app:layout_constraintBottom_toTopOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/md_minkey"
-        tools:ignore="VisualLintTextFieldSize" />
+        android:layout_marginTop="4dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
 
-</androidx.constraintlayout.widget.ConstraintLayout>
+        <SeekBar
+            android:id="@+id/seekbar_mode_key"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:max="47"
+            android:progress="24" />
+
+        <TextView
+            android:id="@+id/value_mode_key"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="16dp"
+            android:minWidth="60dp"
+            android:gravity="center"
+            android:textAppearance="?attr/textAppearanceBody1"
+            android:text="mid1C" />
+    </LinearLayout>
+
+</LinearLayout>
